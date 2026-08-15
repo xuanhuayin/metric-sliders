@@ -15,9 +15,9 @@ from diffusers import StableDiffusionXLPipeline
 
 from probe_adapter import (select_injection_modules, probe_channel_dims,
                            AlphaResidualAdapter, AdapterHookManager)
-from sdxl_utils import sdxl_path
+from sdxl_utils import sdxl_path, CACHE
 
-CACHE = "/root/autodl-tmp/hf-cache"
+
 MODEL = sdxl_path()
 
 # strip trailing lighting clause ("..., in <lighting>") -> neutral content prompt

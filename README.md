@@ -125,4 +125,14 @@ pip install -r requirements.txt
 
 `diffusers 0.35.1` needs a `transformers` that still exports
 `FLAX_WEIGHTS_NAME`; a newer one breaks the import, so those two versions move
-together. Model weights are read from local snapshots — see `sdxl_utils.py`.
+together.
+
+Weights are loaded from local snapshot directories rather than by repo id,
+because we fetch only the fp16 subset and loading by id then fails on an
+incomplete snapshot. Point these at your own caches if they are not in the
+default location:
+
+```bash
+export MS_CACHE=/path/to/huggingface/hub      # default ~/.cache/huggingface/hub
+export MS_TORCH_CACHE=/path/to/torch          # default ~/.cache/torch  (DINOv2)
+```

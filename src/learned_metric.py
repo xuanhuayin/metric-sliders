@@ -15,6 +15,8 @@ The CLIP weights are the ones already cached locally (openai ViT-B-32-quickgelu)
 import torch
 import torch.nn.functional as F
 
+from sdxl_utils import CACHE
+
 _CLIP = {"model": None, "txt": None, "mean": None, "std": None}
 AESTHETIC_PROMPT = "a beautiful, professional, high quality photograph"
 
@@ -24,7 +26,7 @@ def _init(device, prompt=AESTHETIC_PROMPT):
         return
     import open_clip
     model, _, _ = open_clip.create_model_and_transforms(
-        "ViT-B-32-quickgelu", pretrained="openai", cache_dir="/root/autodl-tmp/hf-cache")
+        "ViT-B-32-quickgelu", pretrained="openai", cache_dir=CACHE)
     model = model.to(device).eval()
     model.requires_grad_(False)
     tok = open_clip.get_tokenizer("ViT-B-32-quickgelu")

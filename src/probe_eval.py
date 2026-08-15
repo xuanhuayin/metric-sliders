@@ -17,9 +17,8 @@ from diffusers import StableDiffusionXLPipeline
 from probe_adapter import (select_injection_modules, AlphaResidualAdapter, AdapterHookManager)
 from probe_data_gen import LIGHTING
 from attribute_metrics import key_scalar
-from sdxl_utils import sdxl_path
+from sdxl_utils import sdxl_path, CACHE, TORCH_CACHE
 
-CACHE = "/root/autodl-tmp/hf-cache"
 MODEL = sdxl_path()
 # The first six are drawn from the training content list -- every slider was
 # trained on these subjects, so numbers measured on them are in-distribution.
@@ -40,9 +39,11 @@ EVAL_CONTENTS = SEEN_CONTENTS + UNSEEN_CONTENTS
 
 
 def dino_embedder(device):
-    import os; os.environ.setdefault("TORCH_HOME", "/root/autodl-tmp/torch-cache")
-    m = torch.hub.load("/root/autodl-tmp/torch-cache/hub/facebookresearch_dinov2_main",
-                       "dinov2_vits14", source="local", pretrained=True).to(device).eval()
+    import os; os.environ.setdefault("TORCH_HOME", TORCH_CACHE)
+    local = os.path.join(TORCH_CACHE, "hub", "facebookresearch_dinov2_main")
+    src = ("local", local) if os.path.isdir(local) else ("github", "facebookresearch/dinov2")
+    m = torch.hub.load(src[1], "dinov2_vits14", source=src[0],
+                       pretrained=True).to(device).eval()
     mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
     std = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
     @torch.no_grad()

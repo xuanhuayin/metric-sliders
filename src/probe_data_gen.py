@@ -9,9 +9,9 @@ from pathlib import Path
 import torch
 from diffusers import StableDiffusionXLPipeline
 from attribute_metrics import key_scalar, key_stats
-from sdxl_utils import sdxl_path
+from sdxl_utils import sdxl_path, CACHE
 
-CACHE = "/root/autodl-tmp/hf-cache"
+
 
 # neutral content prompts (no lighting words)
 CONTENTS = [
