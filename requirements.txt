@@ -1,0 +1,16 @@
+# Pinned to the combination this code was verified against. diffusers 0.35.1
+# needs a transformers that still exports FLAX_WEIGHTS_NAME, so these two move
+# together; a newer transformers breaks the diffusers import.
+torch==2.8.0
+diffusers==0.35.1
+transformers==4.51.3
+tokenizers>=0.21,<0.22
+accelerate
+safetensors
+huggingface_hub
+open_clip_torch
+scipy
+pandas
+numpy
+Pillow
+tqdm
