@@ -1,4 +1,6 @@
-# Metric-Supervised Sliders
+# Measured Sliders
+
+**Fine-Grained Continuous Attribute Control from Differentiable Image Metrics**
 
 Continuous control of measurable image attributes in text-to-image diffusion,
 supervised by differentiable image measurements rather than by contrasting text
